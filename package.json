@@ -46,13 +46,13 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "build:test": "bun scripts/build.ts && bun test",
-    "type-check": "tsc --noEmit",
+    "type-check": "bun check",
     "test": "bun test",
     "test:coverage": "bun test --coverage",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt --check",
-    "fmt:fix": "oxfmt .",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --no-script --fix",
+    "fmt": "bun fmt --check",
+    "fmt:fix": "bun fmt --no-script .",
     "demo": "bun run playground/serve.ts",
     "prepare": "husky"
   },
@@ -63,13 +63,10 @@
     "@napi-rs/canvas": "^1.0.2",
     "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
     "onnxruntime-common": "^1.27.0",
     "onnxruntime-node": "^1.27.0",
     "onnxruntime-react-native": "^1.24.3",
     "onnxruntime-web": "^1.27.0",
-    "oxfmt": "^0.58.0",
-    "oxlint": "^1.73.0",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {

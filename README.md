@@ -130,6 +130,6 @@ bun run fmt
 bun test
 ```
 
-Husky and lint-staged control each commit (oxfmt, oxlint, tsc). Commit
+Husky controls each commit (`bun fmt`, `bun lint`, `bun check`). Commit
 subjects must follow the Conventional Commits format, for example `feat: ...`
 or `fix: ...`, with a maximum of 80 characters.
