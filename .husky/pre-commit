@@ -1,6 +1,11 @@
-# Run staged-file checks only. Formatting is scoped to the staged files via
-# lint-staged. Bypassable with `git commit --no-verify`.
+# Formatting is scoped to the staged files; it stops if a file has both staged
+# and unstaged changes. Lint and type-check only read. Bypassable with
+# `git commit --no-verify`.
 
 set -e
 
-bunx lint-staged
+bun fmt --no-script --staged '**/*.{js,jsx,ts,tsx,mjs,cjs}'
+if ! git diff --cached --quiet --diff-filter=ACMR -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs'; then
+  bun run lint
+  bun run type-check
+fi
